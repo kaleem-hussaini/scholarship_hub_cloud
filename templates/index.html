@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scholarship management dashboard — manage opportunities and track applications in this browser session.">
+  <title>ScholarHub — Scholarship Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="ScholarHub home"><span class="brand-mark">S</span><span>scholar<span class="brand-light">hub</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+      <button class="nav-item" data-view="scholarships"><span class="nav-icon">◇</span> Scholarships <span class="nav-count" id="scholarshipNavCount">8</span></button>
+      <button class="nav-item" data-view="applications"><span class="nav-icon">▤</span> My applications</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Keep your scholarship journey organized, one step at a time.</p><a href="#tips">View application tips <span>↗</span></a></div>
+      <div class="profile"><div class="avatar">MS</div><div class="profile-info"><strong>Muhammad Salman</strong><span>Student workspace</span></div><button class="more-btn" aria-label="Profile options">•••</button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+      <div class="top-actions"><span class="session-pill"><i></i> Session only</span><button class="icon-button" id="resetBtn" title="Reset demo data" aria-label="Reset demo data">↻</button><div class="avatar small">MS</div></div>
+    </header>
+
+    <section class="view active-view" id="overviewView">
+      <div class="welcome-row">
+        <div><p class="eyebrow">MONDAY, YOUR NEXT CHAPTER STARTS HERE</p><h1>Good to see you, Salman <span class="wave">✦</span></h1><p class="subheading">Your scholarship journey, all in one place.</p></div>
+        <button class="primary-btn" id="browseBtn"><span>＋</span> Explore scholarships</button>
+      </div>
+      <div class="notice"><div class="notice-symbol">ⓘ</div><div><strong>Demo workspace — no data is saved.</strong><p>Changes stay in this browser tab only. Refreshing or closing the page resets the demo.</p></div><button class="notice-close" aria-label="Dismiss notice" id="noticeClose">×</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Available scholarships</span><span class="stat-icon blue">◇</span></div><div class="stat-value" id="availableStat">08</div><div class="stat-foot"><span class="dot blue-dot"></span> Opportunities to explore</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Applications started</span><span class="stat-icon violet">▤</span></div><div class="stat-value" id="startedStat">02</div><div class="stat-foot"><span class="trend">↗</span> Your active applications</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Under review</span><span class="stat-icon amber">◷</span></div><div class="stat-value" id="reviewStat">01</div><div class="stat-foot"><span class="dot amber-dot"></span> Awaiting a decision</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Approved</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="approvedStat">01</div><div class="stat-foot"><span class="dot green-dot"></span> Successful outcomes</div></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel opportunity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Featured opportunities</h2></div><button class="text-btn" data-go="scholarships">View all <span>→</span></button></div>
+          <div id="featuredList" class="featured-list"></div>
+        </section>
+        <section class="panel progress-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Application snapshot</h2></div><span class="round-icon">↗</span></div>
+          <div class="progress-number"><strong id="progressPercent">50%</strong><span>application progress</span></div>
+          <div class="progress-track"><div id="progressBar" style="width:50%"></div></div>
+          <div class="progress-legend"><span><i class="legend-dot complete"></i> Completed</span><strong id="completedCount">2</strong></div>
+          <div class="progress-legend"><span><i class="legend-dot pending"></i> In progress</span><strong id="pendingCount">2</strong></div>
+          <div class="progress-tip"><span>✦</span><p><strong>Small steps add up.</strong><br>Keep your documents ready and check deadlines regularly.</p></div>
+        </section>
+      </div>
+      <section class="panel deadlines-panel">
+        <div class="panel-heading"><div><p class="eyebrow">DON'T MISS OUT</p><h2>Upcoming deadlines</h2></div><button class="text-btn" data-go="scholarships">Explore more <span>→</span></button></div>
+        <div class="deadline-list" id="deadlineList"></div>
+      </section>
+      <section class="tips-strip" id="tips"><div class="tips-icon">✧</div><div><strong>Make your application stand out</strong><p>Tailor your personal statement to each scholarship's goals and review every requirement before submitting.</p></div><span class="tips-arrow">↗</span></section>
+    </section>
+
+    <section class="view" id="scholarshipsView">
+      <div class="page-heading"><div><p class="eyebrow">FIND YOUR OPPORTUNITY</p><h1>Scholarship directory</h1><p class="subheading">Discover funding opportunities that match your ambitions.</p></div><button class="primary-btn" id="addScholarshipBtn"><span>＋</span> Add opportunity</button></div>
+      <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search scholarships, providers..." aria-label="Search scholarships"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Merit-based</option><option>Need-based</option><option>Research</option><option>International</option></select><select id="levelFilter" aria-label="Filter by study level"><option value="all">All study levels</option><option>Undergraduate</option><option>Master's</option><option>PhD</option></select></div>
+      <div class="results-meta"><span id="resultsCount">8 opportunities</span><span>Sorted by deadline</span></div>
+      <div class="scholarship-grid" id="scholarshipGrid"></div>
+    </section>
+
+    <section class="view" id="applicationsView">
+      <div class="page-heading"><div><p class="eyebrow">STAY ON TRACK</p><h1>My applications</h1><p class="subheading">Track your progress from first step to final decision.</p></div><button class="primary-btn" id="newApplicationBtn"><span>＋</span> Start application</button></div>
+      <div class="application-summary" id="applicationSummary"></div>
+      <section class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR TRACKER</p><h2>Application activity</h2></div><select id="statusFilter" aria-label="Filter applications"><option value="all">All statuses</option><option>Draft</option><option>In review</option><option>Approved</option><option>Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>OPPORTUNITY</th><th>DEADLINE</th><th>STATUS</th><th>LAST UPDATED</th><th></th></tr></thead><tbody id="applicationRows"></tbody></table></div><div id="emptyApplications" class="empty-state" hidden><div>▤</div><h3>No applications yet</h3><p>Start with an opportunity that fits your goals.</p><button class="primary-btn" data-go="scholarships">Browse scholarships</button></div></section>
+    </section>
+    <footer class="footer"><span>© 2026 ScholarHub · Scholarship management workspace</span><span>Built for your next opportunity <b>✦</b></span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">OPPORTUNITY DETAILS</p><h2 id="modalTitle">Scholarship</h2></div><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button></div>
+    <div id="modalContent"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
